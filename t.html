@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>体检</title><body style="background:#0a1020;color:#eef;font:18px/1.9 system-ui;padding:24px;max-width:640px;margin:auto"><h2>这台设备能不能打开圣诞树</h2><div id="a">正在测，大约 10 秒…</div><h3 id="v"></h3><script>
+(async()=>{const A=document.getElementById('a'),V=document.getElementById('v'),g=document.createElement('canvas').getContext('webgl2'),e=g&&g.getExtension('WEBGL_debug_renderer_info'),gpu=g?(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER)):'';
+const sp=async(u)=>{const c=new AbortController(),t0=performance.now();let n=0;const T=setTimeout(()=>c.abort(),8000);try{const r=await fetch(u,{cache:'no-store',signal:c.signal}),b=r.body.getReader();for(;;){const x=await b.read();if(x.done)break;n+=x.value.length}}catch(_){}clearTimeout(T);return n/1024/((performance.now()-t0)/1000)};
+const h=await sp('index.html?t='+Date.now()),f=await sp('https://speed.cloudflare.com/__down?bytes=2700000'),S=(x)=>x<1?'连不上':x.toFixed(0)+' KB/秒';
+A.innerHTML='现在的链接（GitHub）：'+S(h)+'<br>备用线路（Cloudflare）：'+S(f)+'<br>WebGL2：'+(g?'支持':'不支持')+'<br>显卡：'+gpu+'<br>屏幕：'+innerWidth+'×'+innerHeight+' @'+devicePixelRatio+'<br><small>'+navigator.userAgent+'</small>';
+V.textContent=!g?'原因：这个浏览器不支持 WebGL2，网页画不出来。换 Chrome 或 Edge，或更新系统。':h<60?'原因：网络。这里连 GitHub 太慢，整个网页要下约 '+Math.max(1,Math.round(2620/Math.max(h,.5)/60))+' 分钟。':'网络和显卡都没问题。请把这一页截图发我，我来查网页本身。'})()
+</script></body></html>
