@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#111"><div id="h"></div><button id="b" style="position:fixed;left:0;top:600px;width:1280px;height:200px">play</button>
+<script>
+window.R={};let P=null;
+window.mk=(id)=>{window.R={ready:false,st:-9,err:0};if(P){try{P.destroy()}catch{}}document.getElementById('h').innerHTML='<div id="p"></div>';P=window.P=new YT.Player('p',{width:320,height:200,videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,rel:0,controls:0,origin:location.origin},events:{onReady:()=>{R.ready=true},onError:(e)=>{R.err=e.data},onStateChange:(e)=>{R.st=e.data;if(e.data===1){R.dur=Math.round(P.getDuration());const d=P.getVideoData()||{};R.title=d.title;R.author=d.author}}}})};
+document.getElementById('b').onclick=()=>{if(P&&P.playVideo){P.unMute();P.setVolume(50);P.playVideo()}};
+</script><script src="https://www.youtube.com/iframe_api"></script>
